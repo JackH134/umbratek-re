@@ -1,0 +1,27 @@
+# --- large generated / downloaded artifacts ---
+tools/node-v24.22.3-win-x64/
+tools/node_modules/
+app-summary.json
+app.evidence.json
+*.evidence.json
+
+# --- extracted vendor application (re-derivable from app.asar) ---
+asar/
+renderer.pretty.js
+dashboard/chunk-vendors.7edd339e.js
+dashboard/app.d79af0a3.js
+dashboard/app.1ac1b229.css
+
+# --- scratch output ---
+controller.log
+map.log
+
+# --- OS / editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.swp
+
+# --- python ---
+__pycache__/
+*.pyc

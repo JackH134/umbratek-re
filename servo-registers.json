@@ -1,0 +1,625 @@
+{
+ "not_check": true,
+ "ret": 0,
+ "servos": [
+  {
+   "hw_version": "112006112006112006040100",
+   "id": 1,
+   "register": [
+    {
+     "msg": "S-----h1",
+     "number": 1,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "S-----h0",
+     "number": 2,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.032
+    },
+    {
+     "msg": "S-----r1",
+     "number": 3,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S-----h2",
+     "number": 7,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "Sbelta01",
+     "number": 8,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "Sbelta02",
+     "number": 9,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 300000.0
+    },
+    {
+     "msg": "Sbelta03",
+     "number": 10,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 20000000.0
+    },
+    {
+     "msg": "S-----h3",
+     "number": 12,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.15
+    },
+    {
+     "msg": "S-----c2",
+     "number": 14,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.015
+    },
+    {
+     "msg": "S------b",
+     "number": 15,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S------P",
+     "number": 0,
+     "reg": "0x55",
+     "ret": false,
+     "update_value": false,
+     "value": 1.826
+    },
+    {
+     "msg": "S------I",
+     "number": 0,
+     "reg": "0x56",
+     "ret": false,
+     "update_value": false,
+     "value": 0.011
+    }
+   ],
+   "sw_version": "85859809a66d"
+  },
+  {
+   "hw_version": "112006112006112006040100",
+   "id": 2,
+   "register": [
+    {
+     "msg": "S-----h1",
+     "number": 1,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "S-----h0",
+     "number": 2,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.032
+    },
+    {
+     "msg": "S-----r1",
+     "number": 3,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S-----h2",
+     "number": 7,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "Sbelta01",
+     "number": 8,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "Sbelta02",
+     "number": 9,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 300000.0
+    },
+    {
+     "msg": "Sbelta03",
+     "number": 10,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 20000000.0
+    },
+    {
+     "msg": "S-----h3",
+     "number": 12,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.15
+    },
+    {
+     "msg": "S-----c2",
+     "number": 14,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.015
+    },
+    {
+     "msg": "S------b",
+     "number": 15,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S------P",
+     "number": 0,
+     "reg": "0x55",
+     "ret": false,
+     "update_value": false,
+     "value": 1.826
+    },
+    {
+     "msg": "S------I",
+     "number": 0,
+     "reg": "0x56",
+     "ret": false,
+     "update_value": false,
+     "value": 0.011
+    }
+   ],
+   "sw_version": "85859809a66d"
+  },
+  {
+   "hw_version": "111706111706111706040100",
+   "id": 3,
+   "register": [
+    {
+     "msg": "S-----h1",
+     "number": 1,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "S-----h0",
+     "number": 2,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.032
+    },
+    {
+     "msg": "S-----r1",
+     "number": 3,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S-----h2",
+     "number": 7,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "Sbelta01",
+     "number": 8,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "Sbelta02",
+     "number": 9,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 500000.0
+    },
+    {
+     "msg": "Sbelta03",
+     "number": 10,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000000.0
+    },
+    {
+     "msg": "S-----h3",
+     "number": 12,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.2
+    },
+    {
+     "msg": "S-----c2",
+     "number": 14,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.06
+    },
+    {
+     "msg": "S------b",
+     "number": 15,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S------P",
+     "number": 0,
+     "reg": "0x55",
+     "ret": false,
+     "update_value": false,
+     "value": 1.029
+    },
+    {
+     "msg": "S------I",
+     "number": 0,
+     "reg": "0x56",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00616
+    }
+   ],
+   "sw_version": "85859809a66d"
+  },
+  {
+   "hw_version": "111406111406111406040100",
+   "id": 4,
+   "register": [
+    {
+     "msg": "S-----h1",
+     "number": 1,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "S-----h0",
+     "number": 2,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.032
+    },
+    {
+     "msg": "S-----r1",
+     "number": 3,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S-----h2",
+     "number": 7,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "Sbelta01",
+     "number": 8,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "Sbelta02",
+     "number": 9,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 50000.0
+    },
+    {
+     "msg": "Sbelta03",
+     "number": 10,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 500000.0
+    },
+    {
+     "msg": "S-----h3",
+     "number": 12,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.15
+    },
+    {
+     "msg": "S-----c2",
+     "number": 14,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.04
+    },
+    {
+     "msg": "S------b",
+     "number": 15,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "S------P",
+     "number": 0,
+     "reg": "0x55",
+     "ret": false,
+     "update_value": false,
+     "value": 2.95
+    },
+    {
+     "msg": "S------I",
+     "number": 0,
+     "reg": "0x56",
+     "ret": false,
+     "update_value": false,
+     "value": 0.0097
+    }
+   ],
+   "sw_version": "85859809a66d"
+  },
+  {
+   "hw_version": "111406111406111406040100",
+   "id": 5,
+   "register": [
+    {
+     "msg": "S-----h1",
+     "number": 1,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "S-----h0",
+     "number": 2,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.032
+    },
+    {
+     "msg": "S-----r1",
+     "number": 3,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S-----h2",
+     "number": 7,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "Sbelta01",
+     "number": 8,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "Sbelta02",
+     "number": 9,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 50000.0
+    },
+    {
+     "msg": "Sbelta03",
+     "number": 10,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 500000.0
+    },
+    {
+     "msg": "S-----h3",
+     "number": 12,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.15
+    },
+    {
+     "msg": "S-----c2",
+     "number": 14,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.04
+    },
+    {
+     "msg": "S------b",
+     "number": 15,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "S------P",
+     "number": 0,
+     "reg": "0x55",
+     "ret": false,
+     "update_value": false,
+     "value": 2.95
+    },
+    {
+     "msg": "S------I",
+     "number": 0,
+     "reg": "0x56",
+     "ret": false,
+     "update_value": false,
+     "value": 0.0097
+    }
+   ],
+   "sw_version": "85859809a66d"
+  },
+  {
+   "hw_version": "111406111406111406040100",
+   "id": 6,
+   "register": [
+    {
+     "msg": "S-----h1",
+     "number": 1,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "S-----h0",
+     "number": 2,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.032
+    },
+    {
+     "msg": "S-----r1",
+     "number": 3,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 2000.0
+    },
+    {
+     "msg": "S-----h2",
+     "number": 7,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.00032
+    },
+    {
+     "msg": "Sbelta01",
+     "number": 8,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "Sbelta02",
+     "number": 9,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 50000.0
+    },
+    {
+     "msg": "Sbelta03",
+     "number": 10,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 500000.0
+    },
+    {
+     "msg": "S-----h3",
+     "number": 12,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.15
+    },
+    {
+     "msg": "S-----c2",
+     "number": 14,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 0.04
+    },
+    {
+     "msg": "S------b",
+     "number": 15,
+     "reg": "0x39",
+     "ret": false,
+     "update_value": false,
+     "value": 3000.0
+    },
+    {
+     "msg": "S------P",
+     "number": 0,
+     "reg": "0x55",
+     "ret": false,
+     "update_value": false,
+     "value": 2.95
+    },
+    {
+     "msg": "S------I",
+     "number": 0,
+     "reg": "0x56",
+     "ret": false,
+     "update_value": false,
+     "value": 0.0097
+    }
+   ],
+   "sw_version": "85859809a66d"
+  }
+ ],
+ "success": true
+}

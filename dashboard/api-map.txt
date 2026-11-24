@@ -1,0 +1,146 @@
+﻿POST /api/active_clip                       active
+POST /api/active_vacuum                     active
+POST /api/add_new_blocky                    filename, content
+POST /api/blocky_get_run_speed              
+POST /api/blocky_pause                      
+POST /api/blocky_play                       
+POST /api/blocky_reset_error                
+POST /api/blocky_stop                       
+POST /api/change_blocky_name                oldName, newName
+POST /api/change_wifi                       ssid, psk, ip
+POST /api/check_controller_run              
+POST /api/check_controller_upgrade          uuid, studio_version, hw_version, sw_version, debug
+POST /api/check_gpio_upgrade                uuid, gpioData, debug
+POST /api/check_servos_upgrade              uuid, c_hw_version, c_sw_version, servo_list, debug
+POST /api/check_studio_upgrade              uuid, studio_version, hw_version, sw_version, debug
+POST /api/check_tool_upgrade                uuid, clip, sucker, debug
+POST /api/checkConnect                      
+POST /api/checkForDependController          
+POST /api/clean_err                         
+POST /api/clip_upgrade                      uuid, hw_version, sw_version, debug
+POST /api/closeWsClient                     no
+POST /api/connect                           ip
+POST /api/delete_blocky_xml                 filename
+POST /api/deleteFile                        file
+GET  /api/device_connect_conf               
+POST /api/device_connect_conf               
+POST /api/disconnect                        
+POST /api/editFile                          name, context
+POST /api/editFileName                      oldName, newName
+POST /api/get_axis                          
+POST /api/get_blocky_list                   
+POST /api/get_blocky_xml                    filename
+POST /api/get_cgpio_in                      
+POST /api/get_cgpio_out                     
+POST /api/get_clip_current                  
+POST /api/get_clip_enable                   
+POST /api/get_clip_error                    
+POST /api/get_clip_postion                  
+POST /api/get_clip_version                  
+POST /api/get_error_code                    
+POST /api/get_gpio_info                     
+POST /api/get_hw_version                    
+POST /api/get_joint_jerk                    
+POST /api/get_joint_maxacc                  
+GET  /api/get_joint_pos                     
+POST /api/get_lite_version                  
+POST /api/get_motion_en                     
+POST /api/get_motion_mode                   
+POST /api/get_mount_dir                     
+POST /api/get_servo_info                    pw, info_type
+POST /api/get_servo_msg                     
+POST /api/get_servo_version                 ids
+POST /api/get_servos_rigster                ids
+POST /api/get_sw_version                    
+POST /api/get_tcp_jerk                      
+GET  /api/get_tcp_load                      
+POST /api/get_tcp_maxacc                    
+GET  /api/get_tcp_offset                    
+GET  /api/get_tcp_pose                      
+POST /api/get_tgpio_in                      
+POST /api/get_tgpio_out                     
+POST /api/get_uuid                          
+POST /api/get_vacuum_enable                 
+POST /api/get_vacuum_version                
+POST /api/get_wifi_info                     
+POST /api/get_wifi_status                   
+POST /api/getArmControllerBigVersion        hw_version, sw_version
+POST /api/getFileContext                    file
+POST /api/getGcodeList                      
+POST /api/getNetwork                        
+POST /api/getPhotographyContext             file
+POST /api/getPhotographyList                
+POST /api/getStudioVersion                  
+POST /api/gpio_upgrade                      uuid, gpio_type, hw_version, sw_version, debug
+POST /api/gripper_unlock                    
+GET  /api/init_position                     
+POST /api/init_position                     
+POST /api/kill_controller                   pw
+POST /api/logger_download                   
+POST /api/logger_longping                   
+POST /api/move_gohome                       velo, acc
+POST /api/move_line                         pos, velo, acc
+POST /api/move_lineb                        pos, velo, acc, mvradii
+POST /api/paint_change_name                 oldName, newName
+POST /api/paint_delete_file                 filename
+POST /api/paint_files_list                  
+POST /api/paint_generate_gcode              svg
+POST /api/paint_get_file                    filename
+POST /api/paint_get_gcode                   
+GET  /api/paint_parameter                   
+POST /api/paint_parameter                   paint_up, paint_down, init_position
+POST /api/paint_pause                       
+POST /api/paint_play                        
+POST /api/paint_run                         
+POST /api/paint_save_json                   filename, json
+POST /api/paint_save_svg                    filename, svg
+POST /api/paint_stop                        
+GET  /api/parameter                         
+POST /api/parameter                         key, value
+POST /api/reboot_system                     
+POST /api/refresh_wire_mode                 mode
+POST /api/refresh_wire_thread               
+POST /api/runGcode                          file
+POST /api/save_conf                         
+POST /api/select_servo                      pw, id
+POST /api/set_blocky_xml                    filename, xml
+POST /api/set_brake_en                      axis, en
+POST /api/set_cgpio_digit_out               value
+POST /api/set_clip_postion                  postion
+POST /api/set_joint_jerk                    value
+POST /api/set_joint_maxacc                  value
+POST /api/set_joint_pos                     pos, velo, acc
+POST /api/set_motion_en                     axis, en
+POST /api/set_motion_mode                   mode
+POST /api/set_mount_dir                     slope, rotation
+POST /api/set_servo_info                    pw, info_type, value
+POST /api/set_servos_rigster                info
+POST /api/set_state                         state
+POST /api/set_sucker_able                   able
+POST /api/set_tcp_jerk                      value
+POST /api/set_tcp_load                      weight, array
+POST /api/set_tcp_maxacc                    value
+POST /api/set_tcp_offset                    array
+POST /api/set_tgpio_digit_out               value
+POST /api/setNetwork                        ip, gateway, brd
+POST /api/shell_download                    
+POST /api/shell_upgrade                     
+POST /api/shutdown_system                   
+POST /api/sleep_instruction                 sleep
+POST /api/start_logger                      
+POST /api/stop_download_firmware            
+POST /api/stop_logger                       
+POST /api/sucker_upgrade                    uuid, hw_version, sw_version, debug
+POST /api/switch_wifi                       isOpen
+POST /api/updateParam                       hw_version
+POST /api/upgrade                           uuid, studio_version, hw_version, sw_version, debug
+POST /api/upgradeArmController              uuid, studio_version, hw_version, sw_version, debug
+POST /api/upgradeGpio                       uuid, c_hw_version, c_sw_version, e_hw_version, e_sw_version
+POST /api/upgradeServo                      uuid, c_hw_version, c_sw_version, servo_list, debug
+POST /api/upgradeStatue                     
+POST /api/upload_blockly_python             python
+POST /api/wirelessConnect                   ip
+POST /api/wirelessDisconnect                
+POST /api/wirelessStatus                    
+
+# 144 endpoints (144 call sites) at dashboard\app.pretty.js

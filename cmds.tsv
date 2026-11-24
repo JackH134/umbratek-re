@@ -1,0 +1,106 @@
+cmd	rw	method	txLen	rxLen	override
+?	R	__send	?	?	
+?	R	__pend	?	?	
+?	R	is_err	?	?	
+?	R	get_template_function	?	?	
+1	R	get_uuid	0	12	
+2	R	get_sw_version	0	12	
+3	R	get_hw_version	0	12	
+4	R	get_multi_version	0	12	
+5	W	get_mech_ratio	4	0	r
+5	W	set_mech_ratio	4	0	r
+8	W	set_com_id	1	0	[parseInt(t
+9	W	set_com_baud	4	0	r
+12	W	reset_err	1	0	[qe[0]]
+13	W	restart_driver	1	0	[Ee[0]]
+14	W	erase_parm	1	0	[Ae[0]]
+15	W	saved_parm	1	0	[Se[0]]
+16	W	get_elec_ratio	4	0	r
+16	W	set_elec_ratio	4	0	r
+17	R	get_motion_dir	0	1	
+17	W	set_motion_dir	1	0	[r[0]]
+24	R	get_temp_limit	0	2	
+24	W	set_temp_limit	2	0	[n[0], a[0]]
+25	R	get_volt_limit	0	2	
+25	W	set_volt_limit	2	0	[n[0], a[0]]
+26	W	get_curr_limit	4	0	r
+26	W	set_curr_limit	4	0	r
+31	R	get_brake_pwm	0	1	
+31	W	set_brake_pwm	1	0	[parseInt(t
+32	R	get_motion_mode	0	1	
+32	W	set_motion_mode	1	0	[t]
+33	R	get_motion_enable	0	1	
+33	W	set_motion_enable	1	0	[t]
+34	R	get_brake_enable	0	1	
+34	W	set_brake_enable	1	0	[t]
+47	R	get_bus_volt	0	1	
+47	R	get_bus_curr	0	1	
+47	R	get_multi_volt	0	1	
+47	R	get_error_code	0	1	
+48	W	get_pos_target	4	0	r
+48	W	set_pos_target	4	0	r
+51	W	get_pos_current	4	0	r
+51	W	get_pos_limit_min	4	0	r
+51	W	set_pos_limit_min	4	0	r
+50	W	get_pos_limit_max	4	0	r
+50	W	set_pos_limit_max	4	0	r
+52	W	get_pos_limit_diff	4	0	r
+52	W	set_pos_limit_diff	4	0	r
+53	W	get_pos_pidp	4	0	r
+53	W	set_pos_pidp	4	0	r
+54	R	get_pos_smooth_cyc	0	1	
+54	W	set_pos_smooth_cyc	1	0	[parseInt(t
+63	W	pos_cal_zero	1	0	[et[0]]
+57	R	get_pos_adrc_param	1	4	[t]
+57	W	set_pos_adrc_param	5	0	[t, n[0], n[1], n[2], n[3]]
+64	W	get_vel_target	4	0	r
+64	W	set_vel_target	4	0	r
+67	W	get_vel_current	4	0	r
+67	W	get_vel_limit_min	4	0	r
+67	W	set_vel_limit_min	4	0	r
+66	W	get_vel_limit_max	4	0	r
+66	W	set_vel_limit_max	4	0	r
+68	W	get_vel_limit_diff	4	0	r
+68	W	set_vel_limit_diff	4	0	r
+69	W	get_vel_pidp	4	0	r
+69	W	set_vel_pidp	4	0	r
+70	W	get_vel_pidi	4	0	r
+70	W	set_vel_pidi	4	0	r
+71	R	get_vel_smooth_cyc	0	1	
+71	W	set_vel_smooth_cyc	1	0	[parseInt(t
+73	R	get_vel_adrc_param	1	4	[t]
+73	W	set_vel_adrc_param	5	0	[t, n[0], n[1], n[2], n[3]]
+80	W	get_tau_target	4	0	r
+80	W	set_tau_target	4	0	r
+83	W	get_tau_current	4	0	r
+83	W	get_tau_limit_min	4	0	r
+83	W	set_tau_limit_min	4	0	r
+82	W	get_tau_limit_max	4	0	r
+82	W	set_tau_limit_max	4	0	r
+84	W	get_tau_limit_diff	4	0	r
+84	W	set_tau_limit_diff	4	0	r
+85	W	get_tau_pidp	4	0	r
+85	W	set_tau_pidp	4	0	r
+86	W	get_tau_pidi	4	0	r
+86	W	set_tau_pidi	4	0	r
+18	R	get_iwdg_cyc	0	4	
+18	W	set_iwdg_cyc	4	0	r
+87	R	get_tau_smooth_cyc	0	1	
+87	W	set_tau_smooth_cyc	1	0	[parseInt(t
+89	R	get_tau_adrc_param	1	4	[t]
+89	W	set_tau_adrc_param	5	0	[t, n[0], n[1], n[2], n[3]]
+106	R	get_spvt_current	2	13	n
+112	R	get_cal_status	0	61	
+113	W	cal_phase_seq	1	0	[t]
+114	W	cal_linear_svpwm	1	0	[t]
+116	W	cal_mech_zero	1	0	[t]
+116	W	cal_electrical_angle	1	0	[t]
+117	W	cal_multi	1	0	[t]
+115	W	cal_fusion	1	0	[kt[0]]
+121	R	get_debug_mode	0	1	
+121	W	set_debug_mode	1	0	[parseInt(t
+122	W	set_time_out	1	0	[t]
+122	W	into_boot	1	0	[t]
+123	W	change_id	1	0	[t]
+123	W	change_baud	1	0	[t]
+123	W	mult_into_boot	1	0	[t]
