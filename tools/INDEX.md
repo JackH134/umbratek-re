@@ -25,6 +25,7 @@ Nothing here is moved or renamed; this is a reading aid.
 | `fetch_registers.py` | Fetch and summarise the full servo register map via the HTTP API. | 1.1 |
 | `gen_tools_index.py` | Generate tools/INDEX.md from each script's own header comment. | 2.1 |
 | `grab_logs.py` | Per-servo telemetry + controller log download. | 1.4 |
+| `hash_artifacts.py` | Hash the evidence artifacts so claims can be re-checked against exact bytes. | 1.6 |
 | `home_to_init.py` | Move the arm to its configured Init Position. | 4.1 |
 | `idle_probe.py` | Is the controller idling/sleeping, or is the bus genuinely dead? | 1.3 |
 | `inject_watch.py` | Use the controller's own RS485 injector as a guaranteed traffic source. | 1.6 |
@@ -44,6 +45,7 @@ Nothing here is moved or renamed; this is a reading aid.
 | `probe_passthru.py` | Try the dashboard's raw RS485 pass-through with a real Uxbus frame. | 1.1 |
 | `probe_serial_ids.py` | Targeted probe: ask each drive for its firmware version over the adapter. | 1.3 |
 | `probe_servo_via502.py` | Probe servo-level commands through the controller's TCP 502 bridge. | 1.0 |
+| `qa_docs.py` | QA pass: broken relative links (incl. anchors), replacement chars, fences. | 2.1 |
 | `reconnect_read.py` | Reconnect the dashboard session and read the bus. | 1.0 |
 | `restore_conf.py` | Restore device_connect_conf to the values captured before it was cleared. | 0.8 |
 | `rxd_watch.py` | 15 s listen at 921600 while forcing repeated register walks. | 1.0 |
