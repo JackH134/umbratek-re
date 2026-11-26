@@ -15,6 +15,7 @@ dashboard/app.1ac1b229.css
 # --- scratch output ---
 controller.log
 map.log
+backups/
 
 # --- OS / editor ---
 Thumbs.db

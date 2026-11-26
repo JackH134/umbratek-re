@@ -1,0 +1,58 @@
+[
+ {
+  "artifact": "app.asar (vendor install)",
+  "path": "C:\\Users\\jack\\Downloads\\umbratek_assistant\\resources\\app.asar",
+  "sha256": "fff14164e289d525a7e27dd9e44cc40ee363106a34a6aa4b3e996e18af8eec0c",
+  "bytes": 34556678,
+  "state": "present"
+ },
+ {
+  "artifact": "main.js (vendor bundle)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\asar\\dist\\electron\\main.js",
+  "sha256": "391ff6bbfa96f6008361a8d19e879b60f58c616e7677daa82875ebf22862e46d",
+  "bytes": 174851,
+  "state": "present"
+ },
+ {
+  "artifact": "renderer.js (vendor bundle)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\asar\\dist\\electron\\renderer.js",
+  "sha256": "a1ac7c06b98dfc4ec5c54b32acb200b2029de070f00dd78c2cd6b4e3fdd2e8e5",
+  "bytes": 1219704,
+  "state": "present"
+ },
+ {
+  "artifact": "dashboard app.js (off device)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\dashboard\\app.d79af0a3.js",
+  "sha256": "327d07d1a631969715005ad51e7cc8308a368526df4135cd72950d244cb43111",
+  "bytes": 522178,
+  "state": "present"
+ },
+ {
+  "artifact": "main.pretty.js (derived)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\main.pretty.js",
+  "sha256": "3c5fe664ba11f7d691181fb3a92d23e9d8ad564534d3303ecaf8fd64286f9e7a",
+  "bytes": 398811,
+  "state": "present"
+ },
+ {
+  "artifact": "renderer.pretty.js (derived)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\renderer.pretty.js",
+  "sha256": "42a4e102635d2854eefd1d28d32230db72f3a35518f18d4071477d0507b2bdba",
+  "bytes": 2225891,
+  "state": "present"
+ },
+ {
+  "artifact": "dashboard/app.pretty.js (derived)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\dashboard\\app.pretty.js",
+  "sha256": "dfeeb526a45b1ef2132a09b09fcc80214f55e2b7f54900f7cd4bc35034e13054",
+  "bytes": 1101447,
+  "state": "present"
+ },
+ {
+  "artifact": "servo-registers.json (capture)",
+  "path": "C:\\Users\\jack\\Documents\\Default Project\\umbratek-re\\servo-registers.json",
+  "sha256": "b1a3b4dd354b08f487d9aba415d5be644b747210d245b0baf7e29ac2b6c3de14",
+  "bytes": 11730,
+  "state": "present"
+ }
+]

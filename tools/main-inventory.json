@@ -1,0 +1,1139 @@
+{
+ "requires": [
+  [
+   "electron",
+   1
+  ],
+  [
+   "fs",
+   1
+  ],
+  [
+   "buffer",
+   1
+  ],
+  [
+   "serialport",
+   1
+  ],
+  [
+   "os",
+   1
+  ],
+  [
+   "await-lock",
+   1
+  ],
+  [
+   "http",
+   1
+  ],
+  [
+   "crypto",
+   1
+  ],
+  [
+   "dgram",
+   1
+  ],
+  [
+   "net",
+   1
+  ],
+  [
+   "path",
+   1
+  ]
+ ],
+ "channels": [
+  {
+   "name": "get_device_connect_conf",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "set_device_connect_conf",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "get_port_lists",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "connect",
+   "methods": [
+    "connect_device",
+    "get_uuid"
+   ],
+   "cmds": [
+    1
+   ],
+   "special": []
+  },
+  {
+   "name": "checkConnect",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "startMonitorInMW",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "startMonitor",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "clearMonitor",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "disconnect",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "get_sw_version",
+   "methods": [
+    "get_sw_version"
+   ],
+   "cmds": [
+    2
+   ],
+   "special": []
+  },
+  {
+   "name": "get_mutli_sw_version",
+   "methods": [
+    "get_multi_version"
+   ],
+   "cmds": [
+    4
+   ],
+   "special": []
+  },
+  {
+   "name": "get_hw_version",
+   "methods": [
+    "get_hw_version"
+   ],
+   "cmds": [
+    3
+   ],
+   "special": []
+  },
+  {
+   "name": "get_uuid",
+   "methods": [
+    "get_uuid"
+   ],
+   "cmds": [
+    1
+   ],
+   "special": []
+  },
+  {
+   "name": "get_mult_battvolt",
+   "methods": [
+    "get_mult_battvolt"
+   ],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "set_com_id",
+   "methods": [
+    "set_com_id"
+   ],
+   "cmds": [
+    8
+   ],
+   "special": []
+  },
+  {
+   "name": "set_com_baud",
+   "methods": [
+    "set_com_baud"
+   ],
+   "cmds": [
+    9
+   ],
+   "special": []
+  },
+  {
+   "name": "cal_phase_seq",
+   "methods": [
+    "cal_phase_seq"
+   ],
+   "cmds": [
+    113
+   ],
+   "special": []
+  },
+  {
+   "name": "cal_linear_svpwm",
+   "methods": [
+    "cal_linear_svpwm"
+   ],
+   "cmds": [
+    114
+   ],
+   "special": []
+  },
+  {
+   "name": "cal_electrical_angle",
+   "methods": [
+    "cal_electrical_angle"
+   ],
+   "cmds": [
+    116
+   ],
+   "special": []
+  },
+  {
+   "name": "cal_multi",
+   "methods": [
+    "cal_multi"
+   ],
+   "cmds": [
+    117
+   ],
+   "special": []
+  },
+  {
+   "name": "get_cal_status",
+   "methods": [
+    "get_cal_status"
+   ],
+   "cmds": [
+    112
+   ],
+   "special": []
+  },
+  {
+   "name": "get_motion_mode",
+   "methods": [
+    "get_motion_mode"
+   ],
+   "cmds": [
+    32
+   ],
+   "special": []
+  },
+  {
+   "name": "set_motion_mode",
+   "methods": [
+    "set_motion_mode"
+   ],
+   "cmds": [
+    32
+   ],
+   "special": []
+  },
+  {
+   "name": "get_motion_enable",
+   "methods": [
+    "get_motion_enable"
+   ],
+   "cmds": [
+    33
+   ],
+   "special": []
+  },
+  {
+   "name": "set_motion_enable",
+   "methods": [
+    "set_motion_enable"
+   ],
+   "cmds": [
+    33
+   ],
+   "special": []
+  },
+  {
+   "name": "get_brake_enable",
+   "methods": [
+    "get_brake_enable"
+   ],
+   "cmds": [
+    34
+   ],
+   "special": []
+  },
+  {
+   "name": "set_brake_enable",
+   "methods": [
+    "set_brake_enable"
+   ],
+   "cmds": [
+    34
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_pidp",
+   "methods": [
+    "get_pos_pidp"
+   ],
+   "cmds": [
+    53
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_current",
+   "methods": [
+    "get_pos_current"
+   ],
+   "cmds": [
+    51
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_target",
+   "methods": [
+    "get_pos_target"
+   ],
+   "cmds": [
+    48
+   ],
+   "special": []
+  },
+  {
+   "name": "set_zero",
+   "methods": [
+    "cal_mech_zero"
+   ],
+   "cmds": [
+    116
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_target",
+   "methods": [
+    "set_pos_target"
+   ],
+   "cmds": [
+    48
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_pidp",
+   "methods": [
+    "set_pos_pidp"
+   ],
+   "cmds": [
+    53
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_pidp",
+   "methods": [
+    "get_vel_pidp"
+   ],
+   "cmds": [
+    69
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_pidi",
+   "methods": [
+    "get_vel_pidi"
+   ],
+   "cmds": [
+    70
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_current",
+   "methods": [
+    "get_vel_current"
+   ],
+   "cmds": [
+    67
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_target",
+   "methods": [
+    "get_vel_target"
+   ],
+   "cmds": [
+    64
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_target",
+   "methods": [
+    "set_vel_target"
+   ],
+   "cmds": [
+    64
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_pidp",
+   "methods": [
+    "set_vel_pidp"
+   ],
+   "cmds": [
+    69
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_pidi",
+   "methods": [
+    "set_vel_pidi"
+   ],
+   "cmds": [
+    70
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_pidp",
+   "methods": [
+    "get_tau_pidp"
+   ],
+   "cmds": [
+    85
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_pidi",
+   "methods": [
+    "get_tau_pidi"
+   ],
+   "cmds": [
+    86
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_current",
+   "methods": [
+    "get_tau_current"
+   ],
+   "cmds": [
+    83
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_target",
+   "methods": [
+    "get_tau_target"
+   ],
+   "cmds": [
+    80
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_target",
+   "methods": [
+    "set_tau_target"
+   ],
+   "cmds": [
+    80
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_pidp",
+   "methods": [
+    "set_tau_pidp"
+   ],
+   "cmds": [
+    85
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_pidi",
+   "methods": [
+    "set_tau_pidi"
+   ],
+   "cmds": [
+    86
+   ],
+   "special": []
+  },
+  {
+   "name": "get_spvt_current",
+   "methods": [
+    "get_spvt_current"
+   ],
+   "cmds": [
+    106
+   ],
+   "special": []
+  },
+  {
+   "name": "save_flash",
+   "methods": [
+    "save_flash"
+   ],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "get_brake_enable",
+   "methods": [
+    "get_brake_enable"
+   ],
+   "cmds": [
+    34
+   ],
+   "special": []
+  },
+  {
+   "name": "set_brake_enable",
+   "methods": [
+    "set_brake_enable"
+   ],
+   "cmds": [
+    34
+   ],
+   "special": []
+  },
+  {
+   "name": "get_brake_pwm",
+   "methods": [
+    "get_brake_pwm"
+   ],
+   "cmds": [
+    31
+   ],
+   "special": []
+  },
+  {
+   "name": "set_brake_pwm",
+   "methods": [
+    "set_brake_pwm"
+   ],
+   "cmds": [
+    31
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_adrc_param",
+   "methods": [
+    "get_pos_adrc_param"
+   ],
+   "cmds": [
+    57
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_adrc_param",
+   "methods": [
+    "set_pos_adrc_param"
+   ],
+   "cmds": [
+    57
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_adrc_param",
+   "methods": [
+    "get_vel_adrc_param"
+   ],
+   "cmds": [
+    73
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_adrc_param",
+   "methods": [
+    "set_vel_adrc_param"
+   ],
+   "cmds": [
+    73
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_adrc_param",
+   "methods": [
+    "get_tau_adrc_param"
+   ],
+   "cmds": [
+    89
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_adrc_param",
+   "methods": [
+    "set_tau_adrc_param"
+   ],
+   "cmds": [
+    89
+   ],
+   "special": []
+  },
+  {
+   "name": "update_firmware_motor",
+   "methods": [
+    "update_firmware_motor"
+   ],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "update_firmware_mult",
+   "methods": [
+    "update_firmware_mult"
+   ],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "get_error_code",
+   "methods": [
+    "get_error_code"
+   ],
+   "cmds": [
+    47
+   ],
+   "special": []
+  },
+  {
+   "name": "get_state",
+   "methods": [
+    "get_temp_driver",
+    "get_temp_motor",
+    "get_bus_volt",
+    "get_bus_curr",
+    "get_multi_volt"
+   ],
+   "cmds": [
+    47
+   ],
+   "special": []
+  },
+  {
+   "name": "get_state_flxiv",
+   "methods": [
+    "get_temp_driver",
+    "get_temp_motor",
+    "get_bus_volt",
+    "get_bus_curr"
+   ],
+   "cmds": [
+    47
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_limit_min",
+   "methods": [
+    "get_pos_limit_min"
+   ],
+   "cmds": [
+    51
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_limit_min",
+   "methods": [
+    "set_pos_limit_min"
+   ],
+   "cmds": [
+    51
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_limit_max",
+   "methods": [
+    "get_pos_limit_max"
+   ],
+   "cmds": [
+    50
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_limit_max",
+   "methods": [
+    "set_pos_limit_max"
+   ],
+   "cmds": [
+    50
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_limit_diff",
+   "methods": [
+    "get_pos_limit_diff"
+   ],
+   "cmds": [
+    52
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_limit_diff",
+   "methods": [
+    "set_pos_limit_diff"
+   ],
+   "cmds": [
+    52
+   ],
+   "special": []
+  },
+  {
+   "name": "get_pos_smooth_cyc",
+   "methods": [
+    "get_pos_smooth_cyc"
+   ],
+   "cmds": [
+    54
+   ],
+   "special": []
+  },
+  {
+   "name": "set_pos_smooth_cyc",
+   "methods": [
+    "set_pos_smooth_cyc"
+   ],
+   "cmds": [
+    54
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_smooth_cyc",
+   "methods": [
+    "get_vel_smooth_cyc"
+   ],
+   "cmds": [
+    71
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_smooth_cyc",
+   "methods": [
+    "set_vel_smooth_cyc"
+   ],
+   "cmds": [
+    71
+   ],
+   "special": []
+  },
+  {
+   "name": "get_iwdg_cyc",
+   "methods": [
+    "get_iwdg_cyc"
+   ],
+   "cmds": [
+    18
+   ],
+   "special": []
+  },
+  {
+   "name": "set_iwdg_cyc",
+   "methods": [
+    "set_iwdg_cyc"
+   ],
+   "cmds": [
+    18
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_smooth_cyc",
+   "methods": [
+    "get_tau_smooth_cyc"
+   ],
+   "cmds": [
+    87
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_smooth_cyc",
+   "methods": [
+    "set_tau_smooth_cyc"
+   ],
+   "cmds": [
+    87
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_limit_min",
+   "methods": [
+    "get_vel_limit_min"
+   ],
+   "cmds": [
+    67
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_limit_min",
+   "methods": [
+    "set_vel_limit_min"
+   ],
+   "cmds": [
+    67
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_limit_max",
+   "methods": [
+    "get_vel_limit_max"
+   ],
+   "cmds": [
+    66
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_limit_max",
+   "methods": [
+    "set_vel_limit_max"
+   ],
+   "cmds": [
+    66
+   ],
+   "special": []
+  },
+  {
+   "name": "get_vel_limit_diff",
+   "methods": [
+    "get_vel_limit_diff"
+   ],
+   "cmds": [
+    68
+   ],
+   "special": []
+  },
+  {
+   "name": "set_vel_limit_diff",
+   "methods": [
+    "set_vel_limit_diff"
+   ],
+   "cmds": [
+    68
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_limit_min",
+   "methods": [
+    "get_tau_limit_min"
+   ],
+   "cmds": [
+    83
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_limit_min",
+   "methods": [
+    "set_tau_limit_min"
+   ],
+   "cmds": [
+    83
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_limit_max",
+   "methods": [
+    "get_tau_limit_max"
+   ],
+   "cmds": [
+    82
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_limit_max",
+   "methods": [
+    "set_tau_limit_max"
+   ],
+   "cmds": [
+    82
+   ],
+   "special": []
+  },
+  {
+   "name": "get_tau_limit_diff",
+   "methods": [
+    "get_tau_limit_diff"
+   ],
+   "cmds": [
+    84
+   ],
+   "special": []
+  },
+  {
+   "name": "set_tau_limit_diff",
+   "methods": [
+    "set_tau_limit_diff"
+   ],
+   "cmds": [
+    84
+   ],
+   "special": []
+  },
+  {
+   "name": "get_temp_limit",
+   "methods": [
+    "get_temp_limit"
+   ],
+   "cmds": [
+    24
+   ],
+   "special": []
+  },
+  {
+   "name": "set_temp_limit",
+   "methods": [
+    "set_temp_limit"
+   ],
+   "cmds": [
+    24
+   ],
+   "special": []
+  },
+  {
+   "name": "get_volt_limit",
+   "methods": [
+    "get_volt_limit"
+   ],
+   "cmds": [
+    25
+   ],
+   "special": []
+  },
+  {
+   "name": "set_volt_limit",
+   "methods": [
+    "set_volt_limit"
+   ],
+   "cmds": [
+    25
+   ],
+   "special": []
+  },
+  {
+   "name": "get_curr_limit",
+   "methods": [
+    "get_curr_limit"
+   ],
+   "cmds": [
+    26
+   ],
+   "special": []
+  },
+  {
+   "name": "set_curr_limit",
+   "methods": [
+    "set_curr_limit"
+   ],
+   "cmds": [
+    26
+   ],
+   "special": []
+  },
+  {
+   "name": "testcode",
+   "methods": [],
+   "cmds": [],
+   "special": [
+    "raw frame write"
+   ]
+  },
+  {
+   "name": "get_elec_ratio",
+   "methods": [
+    "get_elec_ratio"
+   ],
+   "cmds": [
+    16
+   ],
+   "special": []
+  },
+  {
+   "name": "set_elec_ratio",
+   "methods": [
+    "set_elec_ratio"
+   ],
+   "cmds": [
+    16
+   ],
+   "special": []
+  },
+  {
+   "name": "get_mech_ratio",
+   "methods": [
+    "get_mech_ratio"
+   ],
+   "cmds": [
+    5
+   ],
+   "special": []
+  },
+  {
+   "name": "set_mech_ratio",
+   "methods": [
+    "set_mech_ratio"
+   ],
+   "cmds": [
+    5
+   ],
+   "special": []
+  },
+  {
+   "name": "erase_parm",
+   "methods": [
+    "erase_parm"
+   ],
+   "cmds": [
+    14
+   ],
+   "special": []
+  },
+  {
+   "name": "saved_parm",
+   "methods": [
+    "saved_parm"
+   ],
+   "cmds": [
+    15
+   ],
+   "special": []
+  },
+  {
+   "name": "set_time_out",
+   "methods": [
+    "set_time_out"
+   ],
+   "cmds": [
+    122
+   ],
+   "special": []
+  },
+  {
+   "name": "reset_err",
+   "methods": [
+    "reset_err"
+   ],
+   "cmds": [
+    12
+   ],
+   "special": []
+  },
+  {
+   "name": "restart_driver",
+   "methods": [
+    "restart_driver"
+   ],
+   "cmds": [
+    13
+   ],
+   "special": []
+  },
+  {
+   "name": "scan_id_baud",
+   "methods": [
+    "change_id",
+    "change_baud",
+    "get_motion_mode"
+   ],
+   "cmds": [
+    32,
+    123
+   ],
+   "special": []
+  },
+  {
+   "name": "start_scan",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "stop_scan",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "download_fireware",
+   "methods": [],
+   "cmds": [],
+   "special": [
+    "HTTP firmware"
+   ]
+  },
+  {
+   "name": "download_mutli_fireware",
+   "methods": [],
+   "cmds": [],
+   "special": [
+    "HTTP firmware"
+   ]
+  },
+  {
+   "name": "openMonitorWindow",
+   "methods": [],
+   "cmds": [],
+   "special": []
+  },
+  {
+   "name": "sendEtherNetCom",
+   "methods": [],
+   "cmds": [],
+   "special": [
+    "raw TCP text"
+   ]
+  },
+  {
+   "name": "into_usb_pm",
+   "methods": [],
+   "cmds": [],
+   "special": [
+    "port.into_usb_pm"
+   ]
+  }
+ ]
+}

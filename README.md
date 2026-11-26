@@ -94,15 +94,24 @@ print(api.get_uuid())
 | [docs/08-verification-and-unknowns.md](docs/08-verification-and-unknowns.md) | Exactly what was proven and what is still guesswork |
 | [docs/09-calibration.md](docs/09-calibration.md) | Multi-turn calibration for J4–J6, error 13, guarded procedure |
 | [docs/10-python-control-guide.md](docs/10-python-control-guide.md) | **How to control the arm from Python** — sequence, units, troubleshooting, safety |
+| [docs/11-endpoint-matrix.md](docs/11-endpoint-matrix.md) | All 144 endpoints mapped to features, with hardware-probe status (Phase 1) |
+| [docs/12-main-pretty-guide.md](docs/12-main-pretty-guide.md) | **How to read the vendor bundle** — structure, landmarks, tracing a command |
+| [docs/13-evidence-model.md](docs/13-evidence-model.md) | **What counts as evidence** — artifact classes, checksums, claim grades |
+
+Generated indexes: [`main.pretty.index.md`](main.pretty.index.md) (every method,
+IPC handler and command descriptor with line numbers) and
+[`tools/INDEX.md`](tools/INDEX.md) (all 93 scripts, one line each).
 
 Data files: `docs/api-endpoints.tsv`, `docs/servo-commands.tsv`,
 `docs/controller-commands.tsv`.
 
 ## Safety notes (read these)
 
-1. **E-stop cuts servo-bus power.** With the E-stop engaged the servo bus is
-   electrically silent, so every servo-level command returns "no reply" while
-   the controller itself still answers. This is normal, not a fault.
+1. **A silent servo bus is not the E-stop.** Engaged E-stop sets controller
+   `run_state = 4` and inhibits planned motion, but the drives stay powered and
+   communicating (they still report temperature and bus voltage). If every joint
+   reports "no reply", it is a bus/power fault or a wedged poller — see
+   [05](docs/05-controller-tcp-commands.md) and [09](docs/09-calibration.md).
 2. **Do not put two masters on the RS485 bus.** The controller is master
    `0xAA`; a PC running this library is also master `0xAA`. Disconnect the
    controller from the servo bus (or listen only) before transmitting on it.
@@ -111,24 +120,37 @@ Data files: `docs/api-endpoints.tsv`, `docs/servo-commands.tsv`,
    a row wedge it (observed during this investigation); it then needs a
    power-cycle. Open one connection and keep it open. Details in
    [05-controller-tcp-commands.md](docs/05-controller-tcp-commands.md).
-4. Motion commands (`set_joint_pos`, `move_line*`, `move_gohome`) are real and
-   were deliberately **not** tested. The safety envelope is unchanged from the
-   vendor's own limits.
+4. **Joint motion is verified; Cartesian motion is not.** All six joints were
+   swept and verified (worst error 0.19°). `move_line`, `move_lineb` and
+   `move_gohome` exist in the API and the dashboard uses them, but they have not
+   been executed. Start any Cartesian test small, from a known pose.
 
 ## Repository layout
 
+Three kinds of file live here, and it helps to know which is which before reading.
+
+| kind | what it is | examples |
+|---|---|---|
+| **Authored** | written for this project | docs/, client/, most of 	ools/, README.md |
+| **Derived** | mechanical transform of a vendor artifact, never hand-edited | main.pretty.js, dashboard/app.pretty.js |
+| **Capture** | output recorded from the live controller | servo-registers.json, phase1-endpoints.json, ackups/ |
+
 ```
 umbratek-re/
-├─ README.md                     ← you are here
-├─ docs/                         ← the documentation
-├─ client/                       ← Python package + CLI
-│  ├─ umbratek/uxbus.py            frame codec, TCP/UDP/serial transports
-│  ├─ umbratek/controller.py       controller-level commands (port 502)
-│  ├─ umbratek/servo.py            ADRA servo commands + error table
-│  ├─ umbratek/http_api.py         dashboard REST client
-│  └─ umbratek/cli.py              command line
-├─ asar/                         ← extracted Electron app (source of truth for servo layer)
-├─ dashboard/                    ← extracted controller web UI (source of truth for HTTP API)
-├─ main.pretty.js                ← beautified Electron main process
-└─ tools/                        ← probe/generation scripts used to build this
+  README.md                  this file
+  docs/                      01..13 - protocol, API, calibration, guides, evidence model
+  client/umbratek/           Python package: uxbus, controller, servo, http_api, cli
+  tools/                     93 scripts (see tools/INDEX.md), Python + Node
+  main.pretty.js             derived: vendor Electron main process (see docs/12)
+  main.pretty.index.md       generated index of the above
+  dashboard/app.pretty.js    derived: controller web UI -> the 144 endpoints
+  asar/                      extracted vendor app (gitignored, re-derivable)
+  backups/                   state snapshots taken before experiments
 ```
+
+Where to start:
+
+1. README.md Outcome block (top) - what was wrong, what fixed it.
+2. docs/01 then docs/04 - the system and its HTTP API.
+3. docs/10 - controlling the arm from Python.
+4. docs/13 - how much to trust each statement.

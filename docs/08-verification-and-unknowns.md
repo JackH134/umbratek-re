@@ -8,6 +8,12 @@ Every claim in this documentation carries one of three states:
 * **inferred** — reasoned from structure or physical plausibility; needs a
   bench test
 
+What each state requires, what counts as an artifact, and why derived files are
+never hand-edited are defined in
+[13 — the evidence model](13-evidence-model.md). That page also carries the
+artifact checksums and a list of things that look like evidence but are not
+(stale poses, cached values, `ret: 0` on a motion call).
+
 ## 8.1 Verification matrix
 
 | Claim | State | Evidence |
