@@ -6,7 +6,8 @@ from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-p = Path(r"C:\Users\jack\Documents\Default Project\umbratek-re\docs\reverse-engineering-umbratek.pptx")
+p = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
+    r"C:\Users\jack\Documents\Default Project\umbratek-re\docs\reverse-engineering-umbratek.pptx")
 z = zipfile.ZipFile(p)
 slides = sorted([n for n in z.namelist() if re.match(r"ppt/slides/slide\d+\.xml$", n)],
                 key=lambda n: int(re.search(r"(\d+)\.xml", n).group(1)))
