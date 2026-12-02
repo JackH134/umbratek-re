@@ -102,6 +102,9 @@ Generated indexes: [`main.pretty.index.md`](main.pretty.index.md) (every method,
 IPC handler and command descriptor with line numbers) and
 [`tools/INDEX.md`](tools/INDEX.md) (all 93 scripts, one line each).
 
+Presentation: [`docs/reverse-engineering-umbratek.pptx`](docs/reverse-engineering-umbratek.pptx)
+— 18 slides on how this was done, built by `tools/slides/build_slides.js`.
+
 Data files: `docs/api-endpoints.tsv`, `docs/servo-commands.tsv`,
 `docs/controller-commands.tsv`.
 

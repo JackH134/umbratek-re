@@ -26,3 +26,6 @@ desktop.ini
 # --- python ---
 __pycache__/
 *.pyc
+
+# --- slide build deps ---
+tools/slides/node_modules/
