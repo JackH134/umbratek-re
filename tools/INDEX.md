@@ -69,6 +69,7 @@ Nothing here is moved or renamed; this is a reading aid.
 | `watch_j4.py` | Watch J4 after the cal_multi attempt. | 0.8 |
 | `watch_j6.py` | Watch J6 return after cal_multi. | 0.9 |
 | `watch_joint.py` | Watch one joint return after a calibration command. | 1.0 |
+| `wave_j3.py` | Make the arm wave: oscillate J3 (elbow) by a visible amount, then return. | 5.2 |
 
 ## javascript
 
