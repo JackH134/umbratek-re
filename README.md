@@ -99,6 +99,7 @@ print(api.get_uuid())
 | [docs/13-evidence-model.md](docs/13-evidence-model.md) | **What counts as evidence** — artifact classes, checksums, claim grades |
 | [docs/14-slideshow-prompt.md](docs/14-slideshow-prompt.md) | Prompt for a model **with repo access** to rebuild both decks |
 | [docs/15-prompt-standalone.md](docs/15-prompt-standalone.md) | Prompt for a model **with no repo access** — self-contained, one deck |
+| [docs/16-getting-started.md](docs/16-getting-started.md) | **Start here to move a joint** — standalone walkthrough, no tooling beyond Python |
 
 Generated indexes: [`main.pretty.index.md`](main.pretty.index.md) (every method,
 IPC handler and command descriptor with line numbers) and

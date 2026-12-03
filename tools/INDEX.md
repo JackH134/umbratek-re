@@ -31,6 +31,7 @@ Nothing here is moved or renamed; this is a reading aid.
 | `idle_probe.py` | Is the controller idling/sleeping, or is the bus genuinely dead? | 1.3 |
 | `inject_watch.py` | Use the controller's own RS485 injector as a guaranteed traffic source. | 1.6 |
 | `j4_calstate.py` | Read J4 calibration state explicitly. | 1.0 |
+| `jog_joint.py` | Jog one joint by a small angle, with safety guards. | 5.3 |
 | `joint_health.py` | Joint health check. | 3.2 |
 | `joint_sweep.py` | Mechanical check: nudge each joint in turn, verify, and return it. | 3.4 |
 | `leave_stop.py` | Read run state, then attempt to leave STOP via set_state(0). | 1.2 |
