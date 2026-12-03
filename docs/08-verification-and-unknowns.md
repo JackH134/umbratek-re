@@ -50,6 +50,8 @@ artifact checksums and a list of things that look like evidence but are not
 | J5 pass-through caused the bus instability | verified | 45.7 V through it vs 48.1 V bypassed |
 | calibration result survives a reboot | verified | J4 and J6 both held error 0 |
 | commanded motion works | verified | J6 commanded +2.86°, measured +2.85° |
+| J3 travel limit ≈ −158°/ −160° | verified | hard target −165° stopped at −157.7°; faster move raised error 22 |
+| controller error 22 = mechanical collision limit | verified | cleared with `clean_err`, next move normal |
 | all six joints move and return | verified | 6 × +1.5° sweep, worst error 0.19°, ctrl_err 0 |
 | stored init position does not match this arm | verified | J3 delta 202° — homing routine refuses |
 | `device_connect_conf` writes on POST | verified | empty POST cleared it; restored from record |

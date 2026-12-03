@@ -155,6 +155,13 @@ Built-in limits:
 | `REFUSING: no joint feedback` | controller lost the bus | power-cycle |
 | `set_joint_pos: ret 0` but `DID NOT REACH TARGET` | move sequence wrong | use this script, which handles it |
 | `REFUSING: Δ exceeds` | requested change too big | raise `--max-deg` deliberately |
+| controller error **22** | **mechanical collision limit** — target was past the travel end | clear with `/api/clean_err`, then aim inside the limit |
+
+**Measured travel limit:** J3 (elbow) self-limits at about **−160°**. Asking for
+more does not collide — the controller raises error 22 and holds position. Clear
+it with `POST /api/clean_err`; a later successful move works normally. If you are
+writing wave or jog code, stay a few degrees inside the limit and return to the
+lowest *safe* point rather than back into it.
 
 The one non-obvious rule this script hides from you: `set_state(0)` must be sent
 **immediately before** the move, or it is silently ignored and nothing moves.

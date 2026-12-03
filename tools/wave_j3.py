@@ -1,12 +1,17 @@
-"""Make the arm wave: oscillate J3 (elbow) by a visible amount, then return.
+"""Make the arm wave: oscillate J3 (elbow) in a safe arc, then return.
 
-    python tools/wave_j3.py                      # ±12 deg, 3 cycles, 8 deg/s
-    python tools/wave_j3.py --amplitude 20 --cycles 2
-    python tools/wave_j3.py --dry-run            # print the plan only
+The arm self-limits around -160 deg (it clamps instead of colliding), so the
+default wave is biased *away* from that end of travel: it swings from the
+current angle up to current + 2*amplitude and back.
 
-Guards: refuses on controller fault, missing joint feedback, or an amplitude
-above --max-amplitude. Always returns to the starting angle, then stops and
-disables. Keep the E-stop in reach and the arm's arc clear.
+    python tools/wave_j3.py                       # waves -157 .. -137
+    python tools/wave_j3.py --amplitude 8 --cycles 2
+    python tools/wave_j3.py --center -145 --amplitude 10
+    python tools/wave_j3.py --dry-run             # print the plan only
+
+Guards: refuses on controller fault or missing feedback, refuses targets below
+--min-angle (default -158, the self-collision end), and refuses amplitude above
+--max-amplitude. Returns to the starting angle, then stops and disables.
 """
 from __future__ import annotations
 
@@ -20,6 +25,7 @@ import urllib.request
 HOST = "192.168.1.84"
 BASE = f"http://{HOST}"
 TOL_DEG = 0.6
+JOINT_IDX = 2                     # J3
 
 
 def post(path: str, body: dict | None = None, timeout: int = 15) -> dict:
@@ -57,18 +63,21 @@ def deg(v: float) -> float:
     return math.degrees(v)
 
 
-def move_to(target: list[float], velo: float, acc: float, joint_idx: int,
-            target_deg: float, timeout: float = 12.0) -> bool:
-    """Resume, move, then wait until the measured angle is close enough."""
+def move_to(target: list[float], velo: float, acc: float,
+            target_deg: float, timeout: float = 12.0) -> tuple[bool, float | None]:
     post("/api/set_state", {"state": 0})          # must precede the move
     post("/api/set_joint_pos", {"pos": target, "velo": velo, "acc": acc})
     t0 = time.time()
+    measured = None
     while time.time() - t0 < timeout:
         time.sleep(0.2)
         now = joints()
-        if now and abs(deg(now[joint_idx]) - target_deg) < TOL_DEG:
-            return True
-    return False
+        if not now:
+            continue
+        measured = deg(now[JOINT_IDX])
+        if abs(measured - target_deg) < TOL_DEG:
+            return True, measured
+    return False, measured
 
 
 def main() -> int:
@@ -77,12 +86,18 @@ def main() -> int:
     except Exception:
         pass
 
-    ap = argparse.ArgumentParser(description="wave J3 (elbow)")
-    ap.add_argument("--amplitude", type=float, default=12.0, help="degrees each way")
-    ap.add_argument("--cycles", type=int, default=3, help="full back-and-forth cycles")
+    ap = argparse.ArgumentParser(description="wave J3 (elbow) within a safe arc")
+    ap.add_argument("--amplitude", type=float, default=10.0, help="half the swing, degrees")
+    ap.add_argument("--cycles", type=int, default=3, help="back-and-forth cycles")
     ap.add_argument("--speed", type=float, default=8.0, help="degrees per second")
     ap.add_argument("--acc", type=float, default=20.0, help="rad/s^2")
-    ap.add_argument("--max-amplitude", type=float, default=25.0, help="refuse above this")
+    ap.add_argument("--center", type=float, default=None,
+                    help="centre of the swing (default: current + clearance + amplitude)")
+    ap.add_argument("--clearance", type=float, default=3.0,
+                    help="stay this many degrees above the current angle")
+    ap.add_argument("--min-angle", type=float, default=-158.0,
+                    help="refuse targets below this (self-collision end)")
+    ap.add_argument("--max-amplitude", type=float, default=25.0)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -106,19 +121,26 @@ def main() -> int:
         print("   REFUSING: no joint feedback - power-cycle the controller")
         return 4
 
-    idx = 2                                     # J3
-    center = deg(cur[idx])
+    start = deg(cur[JOINT_IDX])
     amp = args.amplitude
-    velo = math.radians(args.speed)
+    center = args.center if args.center is not None else start + args.clearance + amp
+    lo, hi = center - amp, center + amp
+
+    print(f"3. J3 now {start:+.2f} deg")
+    print(f"   swing {lo:+.1f} .. {hi:+.1f} deg  (centre {center:+.1f}, +/-{amp:.1f})")
+
+    if lo < args.min_angle:
+        print(f"   REFUSING: {lo:+.1f} deg is below --min-angle {args.min_angle:+.1f}.")
+        print(f"   Try: --center {start + args.clearance + amp:.1f}  or a smaller --amplitude")
+        return 5
 
     plan = []
-    for _ in range(args.cycles):
-        plan.append(center + amp)
-        plan.append(center - amp)
-    plan.append(center)                          # return home
+    for _ in range(max(1, args.cycles)):
+        plan.append(hi)
+        plan.append(lo)
+    home = max(start, lo)                               # never return into the limit
+    plan.append(home)
 
-    print(f"3. J3 centre {center:+.2f} deg, amplitude +/-{amp:.1f}, "
-          f"{args.cycles} cycles, {args.speed:.1f} deg/s")
     print(f"   sequence: {', '.join(f'{p:+.1f}' for p in plan)}")
     if args.dry_run:
         print("   dry run - not moving")
@@ -126,15 +148,15 @@ def main() -> int:
 
     print("4. enabling ...")
     post("/api/set_motion_en", {"axis": 100, "en": 1})
+    velo = math.radians(args.speed)
     ok = True
     try:
         for n, target_deg in enumerate(plan, 1):
             target = list(cur)
-            target[idx] = math.radians(target_deg)
-            print(f"   move {n}/{len(plan)} -> {target_deg:+.1f} deg ... ", end="", flush=True)
-            hit = move_to(target, velo, args.acc, idx, target_deg)
-            now = joints()
-            shown = f"{deg(now[idx]):+.1f}" if now else "?"
+            target[JOINT_IDX] = math.radians(target_deg)
+            print(f"   move {n}/{len(plan)} -> {target_deg:+.1f} ... ", end="", flush=True)
+            hit, measured = move_to(target, velo, args.acc, target_deg)
+            shown = f"{measured:+.1f}" if measured is not None else "?"
             print(f"{'ok' if hit else 'MISSED'} (measured {shown})")
             if not hit:
                 ok = False
@@ -144,8 +166,9 @@ def main() -> int:
         post("/api/set_state", {"state": 4})
         post("/api/set_motion_en", {"axis": 100, "en": 0})
 
-    print("done." if ok else "stopped early - check the arm and controller error.")
-    return 0 if ok else 5
+    print("done - arm returned to its starting angle." if ok
+          else "stopped early - check the arm and the controller error.")
+    return 0 if ok else 6
 
 
 if __name__ == "__main__":
