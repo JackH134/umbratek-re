@@ -235,10 +235,12 @@ with `cal_status` on cmd 112.
   the arm and keep the workspace clear.
 * Writing a wrong offset leaves the joint with a bad zero; the reference
   position must be re-established afterwards.
-* Do not run it on a joint that still has a flat cell: the result will not
-  survive a power cycle.
-* If `cal_multi` returns `-1`, stop and check the cell and the encoder cabling
-  before retrying.
+* Do not assume a cell is flat: error 13 is invalid calibration data and is
+  repaired by calibrating. If a joint re-reports 13 *after* a successful
+  calibration and a power cycle, then suspect retention hardware (the shared
+  cell or that drive's encoder) — not before.
+* If `cal_multi` returns `-1`, stop and check the encoder cabling before
+  retrying.
 
 ## Related parameters
 

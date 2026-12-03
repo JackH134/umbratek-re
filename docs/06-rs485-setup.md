@@ -130,8 +130,10 @@ answers with an ASCII version string. If nothing answers:
 
 1. Try the other bauds — `--baud 9600`, `115200`, `500000`, `5000000`.
    (Above 921 600 this adapter will not work at all.)
-2. Confirm the drives are powered. **An engaged E-stop cuts drive power and
-   the bus goes silent.** This is the most common false negative.
+2. Confirm the drives are powered. An engaged E-stop stops planned motion but
+   the drives stay powered and answer on the bus, so a silent bus is **not**
+   the E-stop — it is cabling, drive power, or a wedged controller poller. See
+   [05](05-controller-tcp-commands.md).
 3. Swap A/B.
 
 ## 6.6 Minimal session

@@ -97,10 +97,12 @@ print(api.get_uuid())
 | [docs/11-endpoint-matrix.md](docs/11-endpoint-matrix.md) | All 144 endpoints mapped to features, with hardware-probe status (Phase 1) |
 | [docs/12-main-pretty-guide.md](docs/12-main-pretty-guide.md) | **How to read the vendor bundle** — structure, landmarks, tracing a command |
 | [docs/13-evidence-model.md](docs/13-evidence-model.md) | **What counts as evidence** — artifact classes, checksums, claim grades |
+| [docs/14-slideshow-prompt.md](docs/14-slideshow-prompt.md) | Prompt for a model **with repo access** to rebuild both decks |
+| [docs/15-prompt-standalone.md](docs/15-prompt-standalone.md) | Prompt for a model **with no repo access** — self-contained, one deck |
 
 Generated indexes: [`main.pretty.index.md`](main.pretty.index.md) (every method,
 IPC handler and command descriptor with line numbers) and
-[`tools/INDEX.md`](tools/INDEX.md) (all 93 scripts, one line each).
+[`tools/INDEX.md`](tools/INDEX.md) (one line per script).
 
 Presentations:
 - [`docs/reverse-engineering-umbratek.pptx`](docs/reverse-engineering-umbratek.pptx)
@@ -146,7 +148,7 @@ umbratek-re/
   README.md                  this file
   docs/                      01..13 - protocol, API, calibration, guides, evidence model
   client/umbratek/           Python package: uxbus, controller, servo, http_api, cli
-  tools/                     93 scripts (see tools/INDEX.md), Python + Node
+  tools/                     probe / motion / calibration / diagnostic scripts
   main.pretty.js             derived: vendor Electron main process (see docs/12)
   main.pretty.index.md       generated index of the above
   dashboard/app.pretty.js    derived: controller web UI -> the 144 endpoints

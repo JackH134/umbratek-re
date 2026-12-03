@@ -1,3 +1,12 @@
+Use this prompt when the model has **no access** to the repository and no
+internet: everything it needs is inlined below.
+
+* Self-contained (this file, `15`): one deck, full fact payload, no files needed.
+* Repo-aware ([`14-slideshow-prompt.md`](14-slideshow-prompt.md)): both decks, but
+  the model must be able to read this repository.
+
+---
+
 Everything in this file is the prompt. Copy it whole into the other model; it
 needs no other context and no internet access. The facts below are the payload —
 they were measured during the original work, so the model should not "improve"

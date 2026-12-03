@@ -2,6 +2,11 @@
 
 Copy everything below into a fresh chat that has access to this repository.
 
+> **Which prompt?** This one assumes the model can read the repo and asks for
+> **both** decks. If the model has no filesystem access, use the self-contained
+> [`15-prompt-standalone.md`](15-prompt-standalone.md) instead — it inlines every
+> fact and covers one deck.
+
 ---
 
 You are working in `C:\Users\jack\Documents\Default Project\umbratek-re`.

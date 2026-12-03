@@ -8,6 +8,7 @@ Nothing here is moved or renamed; this is a reading aid.
 | script | purpose | KB |
 |---|---|---|
 | `after_powercycle.py` | Post-power-cycle state: does multi-turn data survive? | 0.9 |
+| `audit_docs.py` | Audit the documentation: consistency, stale claims, numbers, structure. | 2.5 |
 | `bus_check.py` | One-shot RS485 bus check. | 2.8 |
 | `bus_stability.py` | Quantify servo-bus read stability. | 0.6 |
 | `calib_api_try.py` | Attempt multi-turn calibration on one joint via the HTTP API. | 2.3 |
